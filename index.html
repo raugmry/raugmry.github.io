@@ -3,27 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jesus Loves You</title>
+  <title>Daily Message</title>
   <style>
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       background: #ffffff;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-family: Georgia, serif;
+      padding: 0 6%;
+      box-sizing: border-box;
     }
-    h1 {
-      font-size: 10vw;
-      color: #111111;
+
+    #stage {
       text-align: center;
+      transition: opacity 1.2s ease, filter 1.2s ease;
+      opacity: 1;
+      filter: blur(0px);
+    }
+
+    #stage.hidden {
+      opacity: 0;
+      filter: blur(18px);
+    }
+
+    h1 {
+      font-size: 8vw;
+      color: #111111;
+      margin: 0 0 0.4em 0;
+      line-height: 1.15;
+    }
+
+    p {
+      font-size: 2.2vw;
+      color: #666666;
       margin: 0;
-      padding: 0 5%;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 12vw; }
+      p  { font-size: 4.5vw; }
     }
   </style>
 </head>
 <body>
-  <h1>Jesus Loves You</h1>
+
+  <div id="stage">
+    <h1 id="message"></h1>
+    <p id="reference"></p>
+  </div>
+
+  <script>
+    const messages = [
+      { text: "Jesus Loves You",                        ref: "John 3:16" },
+      { text: "Be Still And Know",                      ref: "Psalm 46:10" },
+      { text: "Fear Not, For I Am With Thee",           ref: "Isaiah 41:10" },
+      { text: "His Mercy Endureth For Ever",            ref: "Psalm 136:1" },
+      { text: "Let Not Your Heart Be Troubled",         ref: "John 14:1" },
+      { text: "The Lord Is My Shepherd",                ref: "Psalm 23:1" },
+      { text: "Come Unto Me, And I Will Give You Rest", ref: "Matthew 11:28" }
+    ];
+
+    const HOLD_TIME = 5000;   // how long each message stays, in milliseconds
+    const FADE_TIME = 1200;   // must match the 1.2s in the CSS above
+
+    const stage = document.getElementById("stage");
+    const messageEl = document.getElementById("message");
+    const referenceEl = document.getElementById("reference");
+
+    let index = 0;
+
+    function show(i) {
+      messageEl.textContent = messages[i].text;
+      referenceEl.textContent = messages[i].ref;
+      stage.classList.remove("hidden");
+    }
+
+    function next() {
+      stage.classList.add("hidden");          // blur out
+      setTimeout(function () {
+        index = (index + 1) % messages.length; // move to next, wrap at the end
+        show(index);                           // blur in
+      }, FADE_TIME);
+    }
+
+    show(index);
+    setInterval(next, HOLD_TIME + FADE_TIME);
+  </script>
+
 </body>
 </html>
