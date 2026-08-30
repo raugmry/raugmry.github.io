@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Candle</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #8a8a8a;
+      --flame-core: #fff3c4;
+      --flame-mid: #ffb703;
+      --flame-edge: #f07800;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8vh 6vw;
+      text-align: center;
+    }
+
+    /* ---------- the candle ---------- */
+
+    .candle {
+      position: relative;
+      width: 46px;
+      margin: 0 auto 3.5rem auto;
+    }
+
+    .glow {
+      position: absolute;
+      left: 50%;
+      top: -74px;
+      width: 190px;
+      height: 190px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255,183,3,0.28) 0%, rgba(255,183,3,0) 65%);
+      animation: breathe 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .flame {
+      position: absolute;
+      left: 50%;
+      top: -46px;
+      width: 20px;
+      height: 46px;
+      margin-left: -10px;
+      background: linear-gradient(to top, var(--flame-edge) 0%, var(--flame-mid) 45%, var(--flame-core) 100%);
+      border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+      transform-origin: 50% 100%;
+      animation: flicker 3.1s ease-in-out infinite;
+    }
+
+    .flame::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 8px;
+      height: 16px;
+      margin-left: -4px;
+      background: var(--flame-core);
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      opacity: 0.85;
+    }
+
+    .wick {
+      position: absolute;
+      left: 50%;
+      top: -6px;
+      width: 2px;
+      height: 8px;
+      margin-left: -1px;
+      background: #3a3a3a;
+    }
+
+    .wax {
+      height: 165px;
+      background: #fbfbfb;
+      border: 1px solid #e4e4e4;
+      border-radius: 3px 3px 2px 2px;
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scaleY(1)    scaleX(1)    rotate(-1deg); }
+      22%      { transform: scaleY(0.94) scaleX(1.04) rotate(1.5deg); }
+      45%      { transform: scaleY(1.06) scaleX(0.96) rotate(-0.5deg); }
+      68%      { transform: scaleY(0.97) scaleX(1.02) rotate(2deg); }
+      85%      { transform: scaleY(1.03) scaleX(0.98) rotate(-1.5deg); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.75; }
+      50%      { opacity: 1; }
+    }
+
+    /* ---------- words ---------- */
+
+    .verse {
+      font-size: clamp(1.6rem, 4.6vw, 3rem);
+      line-height: 1.25;
+      margin: 0 auto;
+      max-width: 18em;
+      animation: arrive 2s ease both;
+    }
+
+    .reference {
+      font-size: clamp(0.8rem, 1.6vw, 1rem);
+      color: var(--muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 1.6rem 0 0 0;
+      animation: arrive 2s ease 0.4s both;
+    }
+
+    .dedication {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--muted);
+      font-style: italic;
+      margin: 3rem 0 0 0;
+      animation: arrive 2s ease 0.8s both;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; filter: blur(12px); }
+      to   { opacity: 1; filter: blur(0); }
+    }
+
+    /* ---------- the form ---------- */
+
+    .form { max-width: 30rem; width: 100%; }
+
+    .form h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: normal;
+      margin: 0 0 0.6rem 0;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0 0 2.5rem 0;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 1.4rem 0 0.5rem 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.7rem 0;
+      font-family: inherit;
+      font-size: 1.05rem;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #dcdcdc;
+      border-radius: 0;
+    }
+
+    input:focus {
+      outline: none;
+      border-bottom-color: var(--ink);
+    }
+
+    button {
+      margin-top: 2.4rem;
+      padding: 0.85rem 2rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #ffffff;
+      background: var(--ink);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    button:hover { background: #333333; }
+
+    .result {
+      margin-top: 1.8rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      word-break: break-all;
+      line-height: 1.7;
+      min-height: 1.4em;
+    }
+
+    .result a { color: var(--ink); }
+
+    .again {
+      margin-top: 4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 2px;
+    }
+
+    .again:hover { color: var(--ink); }
+
+    .hidden { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THE CANDLE VIEW -->
+  <div id="candleView" class="hidden">
+    <div class="candle">
+      <div class="glow"></div>
+      <div class="flame"></div>
+      <div class="wick"></div>
+      <div class="wax"></div>
+    </div>
+
+    <p class="verse" id="verseText"></p>
+    <p class="reference" id="verseRef"></p>
+    <p class="dedication" id="dedication"></p>
+
+    <a class="again" href="candle.html">Light another candle</a>
+  </div>
+
+  <!-- THE FORM VIEW -->
+  <div id="formView" class="hidden">
+    <div class="form">
+      <h1>Light a candle</h1>
+      <p class="intro">Choose the words you want to keep burning, and who it is for. You will get a link you can send to them.</p>
+
+      <label for="inputVerse">The words</label>
+      <input id="inputVerse" type="text" value="The Lord is my shepherd">
+
+      <label for="inputRef">Where they come from</label>
+      <input id="inputRef" type="text" value="Psalm 23:1">
+
+      <label for="inputName">Lit for (optional)</label>
+      <input id="inputName" type="text" placeholder="a name">
+
+      <button id="makeButton">Light it</button>
+
+      <p class="result" id="result"></p>
+    </div>
+  </div>
+
+  <script>
+    // Read the values sitting in the web address after the "?"
+    const params = new URLSearchParams(window.location.search);
+    const verse = params.get("verse");
+    const ref = params.get("ref");
+    const name = params.get("name");
+
+    const candleView = document.getElementById("candleView");
+    const formView = document.getElementById("formView");
+
+    if (verse) {
+      // Someone opened a shared link, so show their candle.
+      // textContent (not innerHTML) means text stays text and cannot become code.
+      document.getElementById("verseText").textContent = verse;
+      document.getElementById("verseRef").textContent = ref || "";
+      document.getElementById("dedication").textContent = name ? "Lit for " + name : "";
+      candleView.classList.remove("hidden");
+      document.title = verse;
+    } else {
+      // No link values, so show the form instead.
+      formView.classList.remove("hidden");
+    }
+
+    document.getElementById("makeButton").addEventListener("click", function () {
+      const v = document.getElementById("inputVerse").value.trim();
+      const r = document.getElementById("inputRef").value.trim();
+      const n = document.getElementById("inputName").value.trim();
+      const result = document.getElementById("result");
+
+      if (!v) {
+        result.textContent = "Add the words first.";
+        return;
+      }
+
+      // Build the address. encodeURIComponent makes spaces and punctuation safe.
+      let link = window.location.origin + window.location.pathname
+               + "?verse=" + encodeURIComponent(v)
+               + "&ref=" + encodeURIComponent(r);
+      if (n) link += "&name=" + encodeURIComponent(n);
+
+      result.textContent = "";
+      const a = document.createElement("a");
+      a.href = link;
+      a.textContent = link;
+      result.appendChild(a);
+
+      // Try to copy it too. This only works on https, not on a local file.
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(function () {
+          const note = document.createElement("div");
+          note.textContent = "Copied. Open it, or send it to someone.";
+          result.appendChild(note);
+        }).catch(function () {});
+      }
+    });
+  </script>
+
+</body>
+</html>
